@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Insights · Credit Card Business Model for a DRB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #000000;
+    --ink-2: #1f1f1f;
+    --mid: #6b6b6b;
+    --line: #e2e2e2;
+    --panel: #f5f5f5;
+    --paper: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink-2);
+    font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px 48px; }
+
+  .topbar { padding: 18px 0 4px; }
+  .topbar img { width: 140px; height: auto; display: block; }
+
+  .mast {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 18px 0 8px;
+  }
+  .mast h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  .mast p { margin: 6px 0 0; color: #bdbdbd; font-size: 13.5px; }
+
+  section { scroll-margin-top: 12px; }
+  h2 {
+    font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em;
+    margin: 34px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink);
+    display: flex; gap: 10px; align-items: baseline;
+  }
+  h2 .num {
+    background: var(--ink); color: #fff; font-size: 13px; font-weight: 600;
+    border-radius: 4px; padding: 1px 8px;
+  }
+  h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 22px 0 6px; }
+  p { margin: 0 0 12px; }
+  b, strong { color: var(--ink); font-weight: 600; }
+
+  ul.points { margin: 4px 0 14px; padding-left: 20px; }
+  ul.points li { margin-bottom: 6px; }
+
+  .callout {
+    border-left: 3px solid var(--ink); background: #f7f7f7;
+    padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 14px 0;
+  }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+  .note {
+    font-size: 13px; color: var(--mid); background: #f7f7f7; border: 1px solid var(--line);
+    border-radius: 6px; padding: 10px 14px; margin: 12px 0;
+  }
+  .note b { color: var(--ink); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+  .kpi {
+    border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 4px 4px 8px 8px;
+    padding: 12px 14px; background: #fff;
+  }
+  .kpi.dark { background: var(--ink); border-color: var(--ink); }
+  .kpi .l { font-size: 12px; color: var(--mid); font-weight: 500; }
+  .kpi .v { font-size: 24px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; margin-top: 4px;
+            font-variant-numeric: tabular-nums; }
+  .kpi.dark .l { color: #bdbdbd; }
+  .kpi.dark .v { color: #fff; }
+
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; border: 1px solid var(--line); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th {
+    background: var(--ink); color: #fff; font-weight: 600; text-align: left;
+    padding: 9px 12px; white-space: nowrap;
+  }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  tr:nth-child(even) td { background: #f7f7f7; }
+  tr:last-child td { border-bottom: none; }
+  td.r, th.r { text-align: right; }
+
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+  .product {
+    border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: #fff;
+  }
+  .product .n {
+    display: inline-block; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600;
+    border-radius: 4px; padding: 1px 7px; margin-bottom: 6px;
+  }
+  .product h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .product p { margin: 0; font-size: 14px; color: #333; }
+
+  footer {
+    margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 12px; color: #8a8a8a;
+  }
+
+  @media (max-width: 640px) {
+    html, body { font-size: 14px; }
+    .mast { padding: 20px; }
+    .mast h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar"><img src="FT-Logo NEW.png" alt="Future Technologies"></div>
+
+  <div class="mast">
+    <h1>Dashboard Insights</h1>
+    <p>Credit card business model for a Digital Retail Bank · market, payments, competitors, fees and the DRB proposal</p>
+  </div>
+
+  <!-- 1. MARKET -->
+  <section id="market">
+    <h2><span class="num">1</span> How large is Pakistan's credit card market?</h2>
+
+    <div class="kpis">
+      <div class="kpi dark"><div class="l">Outstanding balance 2025</div><div class="v">PKR 181.6 Bn</div></div>
+      <div class="kpi"><div class="l">Outstanding CAGR 2020–2025</div><div class="v">28.7%</div></div>
+      <div class="kpi"><div class="l">Credit cards issued 2025</div><div class="v">3.11 m</div></div>
+      <div class="kpi"><div class="l">Average balance per card 2025</div><div class="v">PKR 58k</div></div>
+    </div>
+
+    <p>Credit card balances grew from <b>PKR 51.5 billion in 2020 to PKR 181.6 billion in 2025</b>, a CAGR of <b>28.7%</b>, and reached PKR 211.5 billion in 2026. Cards issued grew much more slowly, at 13.0% a year, so the market is growing faster in value than in number of cards.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Year</th><th class="r">2020</th><th class="r">2021</th><th class="r">2022</th><th class="r">2023</th><th class="r">2024</th><th class="r">2025</th><th class="r">2026</th></tr>
+        <tr><td>Cards issued (m)</td><td class="r">1.69</td><td class="r">1.75</td><td class="r">1.80</td><td class="r">2.05</td><td class="r">2.15</td><td class="r"><b>3.11</b></td><td class="r">3.26</td></tr>
+        <tr><td>Financing (PKR Bn)</td><td class="r">50.2</td><td class="r">71.0</td><td class="r">101.3</td><td class="r">114.7</td><td class="r">122.0</td><td class="r">153.0</td><td class="r">197.6</td></tr>
+        <tr><td>Outstanding (PKR Bn)</td><td class="r">51.5</td><td class="r">65.1</td><td class="r">86.1</td><td class="r">107.8</td><td class="r">139.4</td><td class="r">181.6</td><td class="r">211.5</td></tr>
+      </table>
+    </div>
+    <ul class="points">
+      <li><b>2025 was a step change.</b> Cards issued jumped 44.6% to 3.11 m, while 2026 added only 4.8%.</li>
+      <li><b>Balances per card nearly doubled,</b> from about PKR 30k (2020) to PKR 65k (2026), showing heavier use of credit.</li>
+    </ul>
+  </section>
+
+  <!-- 2. PAYMENTS -->
+  <section id="payments">
+    <h2><span class="num">2</span> How are cards used for payments?</h2>
+
+    <div class="kpis">
+      <div class="kpi dark"><div class="l">POS value 2025</div><div class="v">PKR 2.49 Tn</div></div>
+      <div class="kpi"><div class="l">Credit card POS spend 2025</div><div class="v">PKR 852 Bn</div></div>
+      <div class="kpi"><div class="l">POS machines 2025</div><div class="v">232,244</div></div>
+      <div class="kpi"><div class="l">Credit share of POS value 2025</div><div class="v">34.2%</div></div>
+    </div>
+
+    <p>Card acceptance expanded quickly. POS machines grew from <b>62,480 in 2020 to 232,244 in 2025</b>, and POS-enabled merchants doubled from 94,415 (2023) to 189,919 (2025). Total POS value grew to <b>PKR 2.49 trillion</b> in 2025.</p>
+    <ul class="points">
+      <li><b>Credit card spend grew about 4.6 times</b> between 2020 and 2025, from PKR 185 billion to PKR 852 billion.</li>
+      <li><b>Debit grew faster,</b> so credit's share of POS value fell from 46.7% to 34.2%, before a small rise to 35.5% in 2026.</li>
+      <li><b>Spend per card</b> rose from PKR 109k to PKR 274k a year: customers use cards more for payments, not only for borrowing.</li>
+    </ul>
+    <div class="callout">
+      <p>Acceptance is no longer the bottleneck. The opportunity is to <b>convert debit-card spenders into credit-card users</b> with rewards and instalment plans.</p>
+    </div>
+  </section>
+
+  <!-- 3. COMPETITION -->
+  <section id="serving">
+    <h2><span class="num">3</span> Who serves the market today?</h2>
+
+    <div class="kpis">
+      <div class="kpi dark"><div class="l">Card-related income 2025</div><div class="v">PKR 90.1 Bn</div></div>
+      <div class="kpi"><div class="l">Retail credit-card issuers</div><div class="v">12</div></div>
+      <div class="kpi"><div class="l">Retail card products</div><div class="v">55</div></div>
+      <div class="kpi"><div class="l">Banks with no credit card</div><div class="v">26</div></div>
+    </div>
+
+    <h3>Top earners of card-related income, 2025</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th class="r">Rank</th><th>Bank</th><th>Credit card?</th><th class="r">Card income (PKR Bn)</th><th class="r">Share</th></tr>
+        <tr><td class="r">1</td><td>Habib Bank Limited (HBL)</td><td>Yes</td><td class="r">16.0</td><td class="r">17.7%</td></tr>
+        <tr><td class="r">2</td><td>Allied Bank Limited (ABL)</td><td>Yes</td><td class="r">10.2</td><td class="r">11.3%</td></tr>
+        <tr><td class="r">3</td><td>MCB Bank Limited</td><td>Yes</td><td class="r">9.9</td><td class="r">10.9%</td></tr>
+        <tr><td class="r">4</td><td>Meezan Bank Limited</td><td>No</td><td class="r">9.1</td><td class="r">10.1%</td></tr>
+        <tr><td class="r">5</td><td>Bank AL Habib Limited</td><td>Yes</td><td class="r">6.8</td><td class="r">7.6%</td></tr>
+      </table>
+    </div>
+    <ul class="points">
+      <li><b>Card income grew 29% a year</b> from PKR 25.3 billion (2020) to PKR 90.1 billion (2025). It includes debit-card income: banks without a credit card still earn PKR 20.6 billion.</li>
+      <li><b>Pricing is tightly clustered.</b> Most banks charge 42–45% annual markup (median 44%); only Bank AL Habib (25%), ABL (34%) and Soneri (39%) are clearly cheaper.</li>
+      <li><b>Networks are balanced.</b> Mastercard carries 26 products and Visa 23, so a new issuer can choose either.</li>
+      <li><b>Large gaps remain.</b> NBP and Meezan have no credit card, and Faysal Bank is the only issuer of an Islamic card.</li>
+    </ul>
+  </section>
+
+  <!-- 4. FEE ECONOMICS -->
+  <section id="fees">
+    <h2><span class="num">4</span> Where does the money come from?</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Split of a PKR 100 card sale (2025)</th><th class="r">PKR</th><th>Who earns it</th></tr>
+        <tr><td>Merchant Discount Rate (MDR)</td><td class="r">2.50</td><td>Paid by the merchant</td></tr>
+        <tr><td>Interchange (IRF)</td><td class="r">0.70</td><td>Card issuer</td></tr>
+        <tr><td>Scheme fee (assumed)</td><td class="r">0.15</td><td>Visa / Mastercard</td></tr>
+        <tr><td>Acquirer gross margin</td><td class="r">1.65</td><td>Bank that provides the POS machine</td></tr>
+      </table>
+    </div>
+    <ul class="points">
+      <li><b>Interchange</b> to credit-card issuers was about <b>PKR 6.0 billion</b> in 2025, roughly PKR 1,900 per card. It is earned on every swipe with no lending risk.</li>
+      <li><b>Merchants paid PKR 62.3 billion</b> in MDR in 2025; acquirers kept about two-thirds of it.</li>
+      <li><b>Markup on revolving balances</b> is the main profit pool. Most products require a 5% minimum payment; Bank Alfalah and Standard Chartered ask for only 1%.</li>
+    </ul>
+    <div class="note"><b>Note:</b> Interchange and MDR pools are estimates (POS value × rate). The scheme fee of 0.15% is an assumption, as it is not in the data.</div>
+  </section>
+
+  <!-- 5. RECOMMENDATION -->
+  <section id="recommendation">
+    <h2><span class="num">5</span> Recommendation for the DRB</h2>
+    <p>The DRB should <b>launch a three-tier credit card priced below the market cluster</b>: 40% markup against a 44% median, with a low entry fee and a 5% minimum payment.</p>
+
+    <div class="products">
+      <div class="product">
+        <span class="n">1</span>
+        <h4>DRB Classic · Year 1</h4>
+        <p>PKR 4,000 annual fee, waived on PKR 300k yearly spend. Pre-approved for DRB's own customers, fully in the app.</p>
+      </div>
+      <div class="product">
+        <span class="n">2</span>
+        <h4>DRB Gold &amp; Platinum · Year 2</h4>
+        <p>PKR 10,000 and PKR 18,000 fees with 0% instalment plans, rewards, lounge access and travel insurance.</p>
+      </div>
+      <div class="product">
+        <span class="n">3</span>
+        <h4>Islamic card · Year 3</h4>
+        <p>An Ujrah-based card for a segment served by only one issuer today.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><b>Why this works:</b> at 40% the DRB is cheaper than 9 of 12 issuers, and its PKR 4,000 Classic fee is lower than 10 of 12 banks' entry-level fees, without matching the very low rates of banks with large existing books.</p>
+    </div>
+  </section>
+
+  <footer>Credit Card Business Model for a DRB · figures in PKR billions unless stated · DRB pricing is a proposal, not data</footer>
+</div>
+</body>
+</html>
