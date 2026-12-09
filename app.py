@@ -62,19 +62,71 @@ DISCLAIMER = ("<b style='color:#555;font-weight:600'>Disclaimer:</b> Figures are
 SCHEME_FEE = 0.15          # assumed Visa / Mastercard fee, % of POS value (not in the data)
 CORPORATE_ONLY = "Citibank N.A. Pakistan"      # corporate cards only, no published pricing
 
-# Proposed DRB card (a proposal, not data)
-DRB_NAME = "DRB (Proposed)"
-DRB_MARKUP, DRB_ENTRY_FEE, DRB_LATE_FEE, DRB_MIN_PAY = 40.0, 4000.0, 2000.0, 5.0
-DRB_TIERS = pd.DataFrame({
-    "Tier": ["Classic", "Gold", "Platinum"],
-    "Credit limit (PKR)": ["25k – 250k", "250k – 1m", "1m – 3m"],
-    "Annual fee (PKR)": [4000, 10000, 18000],
-    "Markup (% p.a.)": [40, 40, 40],
-    "Min. payment (%)": [5, 5, 5],
-    "Late fee (PKR)": [2000, 2000, 2000],
-    "Key benefit": ["Fee waived on PKR 300k yearly spend", "0% instalment plans",
-                    "Lounge access, travel insurance"],
+# Proposed DRB credit card business model (from the report, Part 2: a proposal, not data)
+DRB_TIERS = [
+    # (tier, launch approach, target customer, proposed features)
+    ("Standard", "Launch first with conservative credit limits",
+     "Salaried and digitally active customers with verifiable income",
+     "Low-to-mid credit limit, virtual card, optional physical card and basic offers"),
+    ("Premium", "Introduce after portfolio performance is established",
+     "Higher-income customers with stable income and repayment history",
+     "Higher credit limits, travel and lifestyle benefits, and premium services"),
+    ("Islamic", "Pilot subject to Shariah Board, Legal and Compliance approval",
+     "Customers seeking a Shariah-compliant payment and financing option",
+     "Shariah-approved structure, transparent fee/profit treatment and relevant benefits"),
+]
+DRB_SEGMENTS = pd.DataFrame({
+    "Customer segment": ["Salaried professionals", "High-income customers",
+                         "Existing digital banking customers", "Frequent online shoppers"],
+    "Proposed offering": ["Entry-level and standard credit cards",
+                          "Premium cards with higher limits and additional benefits",
+                          "Pre-approved card offers based on account activity and credit assessment",
+                          "Cards focused on digital payments and e-commerce transactions"],
 })
+DRB_REVENUE = pd.DataFrame({
+    "Revenue stream": ["Interchange", "Finance / profit income", "Annual / membership fee", "Other fees",
+                       "Rewards / partnerships"],
+    "Conventional proposition": [
+        "Interchange reimbursement fees (IRF) on eligible card purchases, subject to applicable rates and regulatory limits.",
+        "Markup income on eligible revolving balances under approved terms.",
+        "Tier-based annual fees, with introductory waivers where appropriate.",
+        "Replacement, supplementary card, foreign exchange and other disclosed charges, where permitted.",
+        "Merchant-funded offers, cashback and reward points, with costs managed against card profitability."],
+    "Islamic proposition": [
+        "Same payment-card interchange mechanism, subject to applicable scheme rules and product validation.",
+        "Profit or fee income through a Shariah-approved financing structure, without conventional interest.",
+        "Ujrah or service fees for permissible services, subject to Shariah approval.",
+        "Charges only where approved under Shariah and regulatory requirements.",
+        "Shariah-compliant benefits and reward structures, subject to approval."],
+})
+DRB_ASSUMPTIONS = pd.DataFrame({
+    "Key assumption": ["New card issuance", "Activation rate", "Card attrition", "Purchase volume",
+                       "Revenue streams", "Cost structure"],
+    "Base-case approach": ["Increases from 15,000 cards in 2027 to 70,000 in 2031",
+                           "Improves from 65% to 74% over the projection period",
+                           "8% annual attrition from the active card base",
+                           "Grows with the active card base and customer spending",
+                           "Interchange, annual fees and financing income",
+                           "Acquisition, processing, rewards, funding, credit losses and operating costs"],
+})
+# Base-case financial projection, 2027–2031 (PKR Bn unless stated)
+DRB_PROJ = pd.DataFrame({
+    "Year": [2027, 2028, 2029, 2030, 2031],
+    "Active Cards": [9750, 25970, 51892, 87341, 132154],
+    "Purchase Volume": [1.219, 5.001, 12.458, 25.062, 43.899],
+    "Revenue": [0.088, 0.355, 0.846, 1.642, 2.792],
+    "Costs": [0.287, 0.487, 0.831, 1.355, 2.089],
+    "Contribution": [-0.199, -0.132, 0.015, 0.287, 0.703],
+})
+DRB_ROADMAP = [
+    ("Product design", "Finalise product features, pricing, eligibility criteria and credit policies."),
+    ("Development & integration", "Develop the digital card platform and integrate processing, payment and "
+                                  "card network systems."),
+    ("Pilot launch", "Launch the Standard card for a selected customer segment and monitor early performance."),
+    ("Expansion", "Expand customer acquisition, introduce Premium and evaluate the Islamic proposition based on "
+                  "operational readiness and approvals."),
+    ("Portfolio development", "Introduce premium products, differentiated benefits and personalised credit limits."),
+]
 
 SHORT_TYPE = {
     "Conventional + Islamic Banking": "Conventional + Islamic",
@@ -225,6 +277,16 @@ div[data-testid="stVerticalBlockBorderWrapper"]{ border-color:var(--line) !impor
 .phase.dark .w{ color:#bdbdbd; }
 
 [data-testid="stDataFrame"]{ border:1px solid var(--line); border-radius:6px; }
+
+/* Text tables (wrap long text) */
+.tbl-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:6px; margin:4px 0 10px 0; }
+.tbl{ width:100%; margin:0 !important; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
+.tbl th{ background:#000; color:#fff !important; font-weight:600; text-align:left; padding:9px 12px; white-space:nowrap; }
+.tbl td{ padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.5; color:#1a1a1a; }
+.tbl tr:nth-child(even) td{ background:#f7f7f7; }
+.tbl tr:last-child td{ border-bottom:none; }
+.tbl td.r, .tbl th.r{ text-align:right; }
+.tbl td:first-child{ font-weight:600; color:#000; }
 @media (max-width: 900px){ .mast .meta{ text-align:left; white-space:normal; } .kpi .v{ font-size:22px; } }
 </style>
 """,
@@ -380,6 +442,15 @@ def show_table(df, column_config=None, height=None, hide_index=True):
         st.dataframe(df, width="stretch", **kw)
     else:
         st.dataframe(df, use_container_width=True, **kw)
+
+
+def html_table(df, right=()):
+    """Static table that wraps long text, in the dashboard style."""
+    head = "".join(f"<th class='{'r' if c in right else ''}'>{c}</th>" for c in df.columns)
+    body = "".join("<tr>" + "".join(f"<td class='{'r' if c in right else ''}'>{v}</td>" for c, v in row.items())
+                   + "</tr>" for _, row in df.iterrows())
+    st.markdown(f"<div class='tbl-wrap'><table class='tbl'><tr>{head}</tr>{body}</table></div>",
+                unsafe_allow_html=True)
 
 
 def style(fig, height=360, legend=True, ysuffix="", xsuffix="", ytitle=None, xtitle=None):
@@ -596,18 +667,9 @@ def share_lines_fig(height=340):
     return fig
 
 
-def markup_compare(with_drb=False):
+def markup_compare():
     mk = RETAIL.groupby("Bank")["Markup"].max().dropna().rename("Markup").to_frame()
-    if with_drb:
-        mk.loc[DRB_NAME] = DRB_MARKUP
     return mk.sort_values("Markup", ascending=False).reset_index().rename(columns={"index": "Bank"})
-
-
-def entry_fee_compare(with_drb=False):
-    fee = RETAIL[RETAIL["Annual Fee"] > 0].groupby("Bank")["Annual Fee"].min().rename("Entry Fee").to_frame()
-    if with_drb:
-        fee.loc[DRB_NAME] = DRB_ENTRY_FEE
-    return fee.sort_values("Entry Fee", ascending=False).reset_index().rename(columns={"index": "Bank"})
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -717,8 +779,9 @@ def page_overview():
           f"<b>{len(NO_CARD_BANKS)}</b> banks offer none.",
         f"Most banks charge <b>42–45%</b> annual markup (median <b>{RETAIL['Markup'].median():.0f}%</b>); "
         "markup on revolving balances is the main profit pool.",
-        f"<b>Proposal:</b> DRB launches a three-tier card at <b>{DRB_MARKUP:.0f}%</b> markup and a "
-        f"<b>PKR {DRB_ENTRY_FEE:,.0f}</b> entry fee, cheaper than most issuers.",
+        "<b>Proposal:</b> DRB launches a digital-first <b>Standard</b> card, then <b>Premium</b> and an "
+        "<b>Islamic</b> card. The base case turns a positive pre-tax contribution in <b>2029</b> and reaches "
+        "about <b>PKR 703 million</b> by 2031.",
     ])
 
 
@@ -943,92 +1006,142 @@ def page_fees():
 # PAGE 5 — DRB PROPOSAL
 # ════════════════════════════════════════════════════════════════════════════
 def page_drb():
-    mk = markup_compare()
-    fee = entry_fee_compare()
+    P = DRB_PROJ.set_index("Year")
+    first, last = P.iloc[0], P.iloc[-1]
+    be_year = int(P.index[P["Contribution"] > 0][0])
+
     c = st.columns(4, gap="small")
     with c[0]:
-        kpi("DRB markup", f_pct(DRB_MARKUP, 0), f"Market median {RETAIL['Markup'].median():.0f}%", dark=True)
+        kpi(f"Active cards {P.index[-1]}", f_num(last["Active Cards"]),
+            f"From {f_num(first['Active Cards'])} in {P.index[0]}", dark=True)
     with c[1]:
-        kpi("Cheaper markup than", f"{(mk['Markup'] > DRB_MARKUP).sum()} of {len(mk)}", "card-issuing banks")
+        kpi(f"Purchase volume {P.index[-1]}", f_bn(last["Purchase Volume"]),
+            f"From {f_bn(first['Purchase Volume'], 2)} in {P.index[0]}")
     with c[2]:
-        kpi("DRB Classic annual fee", f"PKR {DRB_ENTRY_FEE:,.0f}", f"Market median entry fee PKR {fee['Entry Fee'].median():,.0f}")
+        kpi(f"Revenue {P.index[-1]}", f_bn(last["Revenue"], 2), f"Costs {f_bn(last['Costs'], 2)}")
     with c[3]:
-        kpi("Lower entry fee than", f"{(fee['Entry Fee'] > DRB_ENTRY_FEE).sum()} of {len(fee)}", "card-issuing banks")
+        kpi(f"Pre-tax contribution {P.index[-1]}", f"PKR {last['Contribution'] * 1000:,.0f} m",
+            f"Positive from {be_year}")
 
-    section("Proposed product", "Three tiers, one markup rate")
+    section("Business model", "Digital credit card issuing model")
+    note("DRB will issue <b>physical and virtual credit cards</b> through its digital banking platform, which manages "
+         "the full card lifecycle: application, credit assessment, card issuance, transaction processing, billing and "
+         "repayments. Transactions run through the merchant, acquiring bank, card network (Visa / Mastercard) and DRB "
+         "as the issuing bank.")
+
+    section("Product portfolio", "Three tiers, launched in phases")
     cols = st.columns(3, gap="small")
-    for i, (col, row) in enumerate(zip(cols, DRB_TIERS.itertuples(index=False))):
+    for i, (col, (tier, approach, target, features)) in enumerate(zip(cols, DRB_TIERS)):
         with col:
             st.markdown(
                 f"<div class='phase{' dark' if i == 0 else ''}'><span class='n'>{i + 1}</span>"
-                f"<div class='w'>Limit PKR {row[1]}</div><h4>DRB {row[0]}</h4>"
-                f"<p>Annual fee <b>PKR {row[2]:,.0f}</b> · markup <b>{row[3]}%</b> · minimum payment <b>{row[4]}%</b> · "
-                f"late fee PKR {row[5]:,.0f}<br>{row[6]}</p></div>",
+                f"<div class='w'>{approach}</div><h4>DRB {tier}</h4>"
+                f"<p><b>For:</b> {target}<br><b>Features:</b> {features}</p></div>",
                 unsafe_allow_html=True)
 
-    section("Pricing vs market", "DRB in black, other banks in grey")
-    H = 520
+    section("Target customer segments", "Customers with identifiable income and repayment capacity")
+    html_table(DRB_SEGMENTS)
+
+    section("Revenue model", "Conventional and Islamic propositions")
+    html_table(DRB_REVENUE)
+    note("<b>Note:</b> The initial projection includes interchange, annual fees and financing income only. Merchant "
+         "Discount Rate (MDR) is mainly acquiring-side revenue, so DRB recognises it only if it also runs merchant "
+         "acquiring.")
+
+    section("Financial projections", f"Base case, {P.index[0]}–{P.index[-1]} · illustrative planning estimates")
+    H = 470
     l, rr = st.columns([1, 1], gap="medium")
     with l:
-        d = markup_compare(with_drb=True)
-        with card("Annual markup", "% p.a., highest rate per bank", H):
-            plot(hbar(d, "Markup", "Bank", fmt=".4g", suffix="%", highlight=[DRB_NAME], height=440))
+        with card("Revenue, costs and pre-tax contribution", "PKR Bn", H):
+            fig = go.Figure()
+            fig.add_bar(x=P.index, y=P["Revenue"], name="Revenue", marker_color=HILITE,
+                        hovertemplate="<b>%{x}</b><br>Revenue: PKR %{y:,.3f} Bn<extra></extra>")
+            fig.add_bar(x=P.index, y=P["Costs"], name="Costs", marker_color=MUTED,
+                        hovertemplate="<b>%{x}</b><br>Costs: PKR %{y:,.3f} Bn<extra></extra>")
+            fig.add_scatter(x=P.index, y=P["Contribution"], name="Pre-tax contribution", mode="lines+markers",
+                            line=dict(color="#6b6b6b", width=2.5, dash="dash"), marker=dict(size=8, color="#000"),
+                            hovertemplate="<b>%{x}</b><br>Contribution: PKR %{y:,.3f} Bn<extra></extra>")
+            style(fig, height=380, ytitle="PKR Bn")
+            fig.add_hline(y=0, line_color="#9e9e9e", line_width=1)
+            fig.update_xaxes(dtick=1)
+            plot(fig)
     with rr:
-        d = entry_fee_compare(with_drb=True)
-        with card("Entry-level annual fee", "PKR, cheapest paid card per bank", H):
-            plot(hbar(d, "Entry Fee", "Bank", fmt=",.0f", highlight=[DRB_NAME], height=440))
+        with card("Active cards and purchase volume", "Closing active cards (thousand), purchase volume (PKR Bn)", H):
+            fig = go.Figure()
+            fig.add_bar(x=P.index, y=P["Active Cards"] / 1000, name="Active cards ('000)", marker_color="#e3e3e3",
+                        hovertemplate="<b>%{x}</b><br>Active cards: %{y:,.1f}k<extra></extra>")
+            fig.add_scatter(x=P.index, y=P["Purchase Volume"], name="Purchase volume (PKR Bn)",
+                            mode="lines+markers", line=dict(color="#000", width=3), marker=dict(size=8), yaxis="y2",
+                            hovertemplate="<b>%{x}</b><br>Purchase volume: PKR %{y:,.1f} Bn<extra></extra>")
+            style(fig, height=380)
+            cards_top = np.ceil(P["Active Cards"].max() / 1000 * 1.1 / 25) * 25
+            vol_top = np.ceil(P["Purchase Volume"].max() * 1.1 / 10) * 10
+            fig.update_layout(
+                margin=dict(l=60, r=60, t=36, b=8),
+                yaxis=dict(range=[0, cards_top], dtick=cards_top / 5, showgrid=False, title="Active cards ('000)"),
+                yaxis2=dict(overlaying="y", side="right", range=[0, vol_top], dtick=vol_top / 5, showgrid=True,
+                            gridcolor="#ececec", title="PKR Bn", title_font=dict(size=12, color="#555")),
+            )
+            fig.update_xaxes(dtick=1)
+            plot(fig)
 
-    compare = pd.DataFrame({
-        "Item": ["Markup (% p.a.)", "Entry annual fee (PKR)", "Late fee (PKR)", "Minimum payment (%)"],
-        "Market low": [RETAIL["Markup"].min(), fee["Entry Fee"].min(), RETAIL["Late Fee"].min(),
-                       RETAIL["Min Payment"].min()],
-        "Market median": [RETAIL["Markup"].median(), fee["Entry Fee"].median(), RETAIL["Late Fee"].median(),
-                          RETAIL["Min Payment"].mode()[0]],
-        "Market high": [RETAIL["Markup"].max(), fee["Entry Fee"].max(), RETAIL["Late Fee"].max(),
-                        RETAIL["Min Payment"].max()],
-        "DRB": [DRB_MARKUP, DRB_ENTRY_FEE, DRB_LATE_FEE, DRB_MIN_PAY],
+    proj = pd.DataFrame({
+        "Year": P.index.astype(str),
+        "Closing active cards": [f"{v:,.0f}" for v in P["Active Cards"]],
+        "Purchase volume (PKR Bn)": [f"{v:,.3f}" for v in P["Purchase Volume"]],
+        "Revenue (PKR Bn)": [f"{v:,.3f}" for v in P["Revenue"]],
+        "Costs (PKR Bn)": [f"{v:,.3f}" for v in P["Costs"]],
+        "Pre-tax contribution (PKR Bn)": [f"{v:,.3f}" for v in P["Contribution"]],
     })
-    show_table(compare, column_config={k: st.column_config.NumberColumn(format="%,.2f")
-                                       for k in ["Market low", "Market median", "Market high", "DRB"]})
-    note("<b>Note:</b> Minimum payment median shows the most common value. DRB pricing is a proposal, not data.")
+    html_table(proj, right=list(proj.columns[1:]))
+    note(f"<b>Note:</b> Planning estimates, not guaranteed results. Early losses reflect portfolio building and "
+         f"operating costs; the contribution turns positive in <b>{be_year}</b> and reaches about "
+         f"<b>PKR {last['Contribution'] * 1000:,.0f} million</b> by {P.index[-1]}. It is product-level contribution, "
+         "not the full bank profit and loss.")
 
-    section("Revenue model", "Where a DRB card earns, based on market data")
-    r = MKT.loc[year]
-    streams = pd.DataFrame({
-        "Revenue stream": ["Markup on revolving balance", "Interchange (IRF)", "Annual fee", "Late payment fee"],
-        "DRB rate": [f"{DRB_MARKUP:.0f}% p.a.", f"{r['IRF Rate']:.1f}% of spend", f"PKR {DRB_ENTRY_FEE:,.0f}+",
-                     f"PKR {DRB_LATE_FEE:,.0f}"],
-        "Market driver": [f"Average balance {f_pkr(r['Avg Balance'])} per card ({year})",
-                          f"Spend {f_pkr(r['Spend per Card'])} per card ({year})",
-                          "Waived above a spend threshold to drive usage",
-                          "Charged when the minimum payment is missed"],
-        "Risk": ["Credit risk and funding cost", "None (paid per swipe)", "Lost if waived", "Customer complaints"],
-    })
-    show_table(streams)
+    with st.expander("Unit economics & assumptions"):
+        html_table(DRB_ASSUMPTIONS)
 
-    section("Launch roadmap")
-    phases = [
-        ("1", "Year 1", "DRB Classic", "Pre-approved cards for DRB's own salaried and deposit customers, "
-         "fully applied for and managed in the app.", True),
-        ("2", "Year 2", "Gold, Platinum & instalments", "Higher tiers, 0% instalment plans and rewards "
-         "once repayment data builds up.", False),
-        ("3", "Year 3", "Islamic card", f"An Ujrah-based card: {len(NO_CARD_BANKS)} banks, including large Islamic "
-         "banks, offer no credit card today.", False),
-    ]
-    cols = st.columns(3, gap="small")
-    for col, (n, w, h, p, dark) in zip(cols, phases):
-        with col:
-            st.markdown(f"<div class='phase{' dark' if dark else ''}'><span class='n'>{n}</span>"
-                        f"<div class='w'>{w}</div><h4>{h}</h4><p>{p}</p></div>", unsafe_allow_html=True)
-
-    section("Why this pricing")
+    section("Risk & operating model")
     insights([
-        f"<b>{DRB_MARKUP:.0f}% markup</b> is below the {RETAIL['Markup'].median():.0f}% median but above Bank AL Habib "
-        "(25%) and ABL (34%), so DRB competes on price without starting a rate war.",
-        f"<b>PKR {DRB_ENTRY_FEE:,.0f} Classic fee</b> is below most banks' entry-level fee and is waived for active "
-        "spenders, which also raises interchange income.",
-        f"<b>{DRB_MIN_PAY:.0f}% minimum payment</b> matches most issuers and keeps credit risk lower than the 1% model.",
+        "<b>Credit underwriting:</b> assess income, repayment capacity, credit history and risk profile before "
+        "approving limits.",
+        "<b>Fraud management:</b> transaction monitoring, alerts, authentication and fraud detection controls.",
+        "<b>Processing & security:</b> secure transaction processing, card network integration and compliance with "
+        "payment security requirements.",
+        "<b>Customer servicing:</b> digital access to statements, payments, card controls, disputes and support.",
+        "<b>Portfolio monitoring:</b> regular tracking of delinquencies, credit losses, utilisation and portfolio "
+        "performance.",
     ])
+
+    section("Implementation roadmap", "Phased launch before expansion")
+    cols = st.columns(len(DRB_ROADMAP), gap="small")
+    for i, (col, (h, p)) in enumerate(zip(cols, DRB_ROADMAP)):
+        with col:
+            st.markdown(f"<div class='phase{' dark' if i == 2 else ''}'><span class='n'>{i + 1}</span>"
+                        f"<div class='w'>Phase {i + 1}</div><h4>{h}</h4><p>{p}</p></div>", unsafe_allow_html=True)
+
+    l, rr = st.columns([1, 1], gap="medium")
+    with l:
+        section("Management decisions", "Needed before launch")
+        insights([
+            "<b>Pricing strategy:</b> annual fees, markup/profit structure, interchange assumptions and other charges.",
+            "<b>Risk appetite:</b> target segments, eligibility criteria, credit limits and acceptable loss levels.",
+            "<b>Partnerships:</b> card network, processing provider, technology and merchant/rewards partners.",
+            "<b>Product launch:</b> initial product, launch timeline, pilot scope and expansion strategy.",
+            "<b>Islamic proposition:</b> whether to pursue an Islamic card and start the Shariah and regulatory review.",
+        ])
+    with rr:
+        section("Strategic recommendations")
+        insights([
+            "<b>Digital-first distribution</b> for onboarding, applications, issuance, servicing and repayments.",
+            "<b>Competitive pricing:</b> a Standard card with competitive fees, markup and transparent charges.",
+            "<b>Transaction-based growth:</b> merchant partnerships, e-commerce offers and cashback to lift interchange.",
+            "<b>Responsible credit expansion:</b> limits based on verified income, credit history and repayment capacity.",
+            "<b>Risk and fraud controls:</b> automated monitoring, early delinquency checks and limit reviews.",
+            "<b>Customer retention:</b> relevant rewards and personalised offers, with incentive costs monitored.",
+            "<b>Portfolio monitoring:</b> active cards, spend per active card, balances, delinquency, losses and cost per card.",
+        ])
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -1049,7 +1162,7 @@ st.markdown(
     "<div style='margin-top:36px;padding-top:12px;border-top:1px solid #e2e2e2;display:flex;"
     "justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap'>"
     "<div style='font-size:11.5px;color:#8a8a8a'>"
-    "Credit Card Business Model for a DRB · figures in PKR billions unless stated · DRB pricing is a proposal"
+    "Credit Card Business Model for a DRB · figures in PKR billions unless stated · DRB projections are illustrative estimates"
     f"<div style='margin-top:6px;font-size:12.5px;color:#1a1a1a;font-weight:500'>{PREPARED_BY}</div></div>"
     f"<div style='font-size:11.5px;color:#8a8a8a;max-width:460px;text-align:right'>{DISCLAIMER}</div></div>",
     unsafe_allow_html=True,
